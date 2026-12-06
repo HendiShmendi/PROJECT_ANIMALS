@@ -1,98 +1,188 @@
-import * as Device from 'expo-device';
-import { Platform, StyleSheet } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { AnimatedIcon } from '@/components/animated-icon';
-import { HintRow } from '@/components/hint-row';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { WebBadge } from '@/components/web-badge';
-import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
+import { router } from 'expo-router';
+import {
+  Image,
+  Pressable,
+  SafeAreaView,
+  StatusBar,
+  StyleSheet,
+  Text,
+  View,
+} from 'react-native';
 
-function getDevMenuHint() {
-  if (Platform.OS === 'web') {
-    return <ThemedText type="small">use browser devtools</ThemedText>;
-  }
-  if (Device.isDevice) {
-    return (
-      <ThemedText type="small">
-        shake device or press <ThemedText type="code">m</ThemedText> in terminal
-      </ThemedText>
-    );
-  }
-  const shortcut = Platform.OS === 'android' ? 'cmd+m (or ctrl+m)' : 'cmd+d';
+export default function WelcomeScreen() {
   return (
-    <ThemedText type="small">
-      press <ThemedText type="code">{shortcut}</ThemedText>
-    </ThemedText>
-  );
-}
+    <SafeAreaView style={styles.screen}>
+      <StatusBar barStyle="dark-content" />
 
-export default function HomeScreen() {
-  return (
-    <ThemedView style={styles.container}>
-      <SafeAreaView style={styles.safeArea}>
-        <ThemedView style={styles.heroSection}>
-          <AnimatedIcon />
-          <ThemedText type="title" style={styles.title}>
-            Welcome to&nbsp;Expo
-          </ThemedText>
-        </ThemedView>
+      <View style={styles.container}>
+        <View style={styles.logoRow}>
+          <Text style={styles.logoEmoji}>🐾</Text>
+          <Text style={styles.logo}>Cat Zhanulka</Text>
+        </View>
 
-        <ThemedText type="code" style={styles.code}>
-          get started
-        </ThemedText>
+        <View style={styles.intro}>
+          <Text style={styles.title}>
+            Забота о питомце
+            {'\n'}
+            <Text style={styles.accent}>с любовью</Text>
+          </Text>
 
-        <ThemedView type="backgroundElement" style={styles.stepContainer}>
-          <HintRow
-            title="Try editing"
-            hint={<ThemedText type="code">src/app/index.tsx</ThemedText>}
-          />
-          <HintRow title="Dev tools" hint={getDevMenuHint()} />
-          <HintRow
-            title="Fresh start"
-            hint={<ThemedText type="code">npm run reset-project</ThemedText>}
-          />
-        </ThemedView>
+          <Text style={styles.subtitle}>
+            Здоровье, питание, прививки и
+            {'\n'}
+            важные моменты жизни твоего котика
+            {'\n'}
+            — в одном уютном месте.
+          </Text>
+        </View>
 
-        {Platform.OS === 'web' && <WebBadge />}
-      </SafeAreaView>
-    </ThemedView>
+        <View style={styles.catArea}>
+          <View style={styles.catCircle}>
+            <Text style={styles.catPlaceholder}>🐈</Text>
+          </View>
+          <Text style={styles.heart}>♡</Text>
+          <Text style={styles.paw}>🐾</Text>
+        </View>
+
+        
+      <View style={styles.bottom}>
+        <Pressable
+          onPress={() => {
+            console.log('Нажали Начать');
+            router.push('/register');
+          }}
+          style={({ pressed }) => [
+            styles.button,
+            pressed && styles.buttonPressed,
+          ]}
+        >
+          <Text style={styles.buttonText}>Начать</Text>
+          <Text style={styles.arrow}>→</Text>
+        </Pressable>
+
+        <Pressable onPress={() => router.push('/login')}>
+          <Text style={styles.login}>
+            Уже есть аккаунт? Войти
+          </Text>
+        </Pressable>
+      </View>
+
+      </View>
+    </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
+  screen: {
+    flex: 1,
+    backgroundColor: '#FBF8FF',
+  },
   container: {
     flex: 1,
-    justifyContent: 'center',
+    paddingHorizontal: 26,
+    paddingTop: 24,
+    paddingBottom: 22,
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+  logoRow: {
     flexDirection: 'row',
-  },
-  safeArea: {
-    flex: 1,
-    paddingHorizontal: Spacing.four,
     alignItems: 'center',
-    gap: Spacing.three,
-    paddingBottom: BottomTabInset + Spacing.three,
-    maxWidth: MaxContentWidth,
+    gap: 9,
   },
-  heroSection: {
+  logoEmoji: {
+    fontSize: 27,
+  },
+  logo: {
+    fontSize: 23,
+    fontWeight: '800',
+    color: '#45345F',
+  },
+  intro: {
     alignItems: 'center',
-    justifyContent: 'center',
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    gap: Spacing.four,
+    marginTop: 20,
   },
   title: {
     textAlign: 'center',
+    fontSize: 31,
+    lineHeight: 40,
+    fontWeight: '800',
+    color: '#302542',
   },
-  code: {
-    textTransform: 'uppercase',
+  accent: {
+    color: '#9565DF',
   },
-  stepContainer: {
-    gap: Spacing.three,
-    alignSelf: 'stretch',
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.four,
-    borderRadius: Spacing.four,
+  subtitle: {
+    marginTop: 16,
+    textAlign: 'center',
+    color: '#82778F',
+    fontSize: 15,
+    lineHeight: 23,
+  },
+  catArea: {
+    flex: 1,
+    width: '100%',
+    maxHeight: 340,
+    alignItems: 'center',
+    justifyContent: 'center',
+    position: 'relative',
+  },
+  catCircle: {
+    width: 245,
+    height: 245,
+    borderRadius: 123,
+    backgroundColor: '#EEE5FF',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  catPlaceholder: {
+    fontSize: 145,
+  },
+  heart: {
+    position: 'absolute',
+    top: 36,
+    left: 28,
+    fontSize: 60,
+    color: '#E5A1E8',
+  },
+  paw: {
+    position: 'absolute',
+    bottom: 38,
+    right: 26,
+    fontSize: 38,
+  },
+  bottom: {
+    width: '100%',
+    alignItems: 'center',
+    gap: 20,
+  },
+  button: {
+    height: 60,
+    width: '100%',
+    borderRadius: 22,
+    backgroundColor: '#9565DF',
+    alignItems: 'center',
+    justifyContent: 'center',
+    flexDirection: 'row',
+  },
+  buttonPressed: {
+    opacity: 0.8,
+    transform: [{ scale: 0.98 }],
+  },
+  buttonText: {
+    color: '#FFFFFF',
+    fontSize: 18,
+    fontWeight: '700',
+  },
+  arrow: {
+    position: 'absolute',
+    right: 23,
+    color: '#FFFFFF',
+    fontSize: 25,
+  },
+  login: {
+    color: '#6E647B',
+    fontSize: 14,
   },
 });
